@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CompanyResearch Agent</title>
+</head>
+<body>
+
+    <h1>CompanyResearch Agent</h1>
+
+    <input
+        type="text"
+        id="url"
+        placeholder="Enter Company URL"
+        style="width:400px"
+    >
+
+    <button onclick="enrichCompany()">
+        Enrich
+    </button>
+
+    <button onclick="getResults()">
+        Show All Results
+    </button>
+
+    <hr>
+
+    <div id="result"></div>
+
+    <script>
+
+async function enrichCompany() {
+
+    const url = document.getElementById("url").value;
+
+    const response = await fetch(
+        "http://127.0.0.1:5000/enrich",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                url: url
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    showCompany(data);
+}
+
+
+async function getResults() {
+
+    const response = await fetch(
+        "http://127.0.0.1:5000/results"
+    );
+
+    const data = await response.json();
+
+    let html = "";
+
+    data.forEach(company => {
+
+        html += `
+            <hr>
+
+            <h3>${company.company_name}</h3>
+
+            <p>
+                <b>Email:</b>
+                ${company.mail}
+            </p>
+
+            <p>
+                <b>Phone:</b>
+                ${company.mobile_number}
+            </p>
+
+            <p>
+                <b>Core Service:</b>
+                ${company.core_service}
+            </p>
+        `;
+    });
+
+    document.getElementById("result").innerHTML = html;
+}
+
+
+function showCompany(company) {
+
+    document.getElementById("result").innerHTML = `
+
+        <h2>${company.company_name}</h2>
+
+        <p>
+            <b>Email:</b>
+            ${company.mail}
+        </p>
+
+        <p>
+            <b>Phone:</b>
+            ${company.mobile_number}
+        </p>
+
+        <p>
+            <b>Core Service:</b>
+            ${company.core_service}
+        </p>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
