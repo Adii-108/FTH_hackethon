@@ -3,29 +3,13 @@ import re
 from bs4 import BeautifulSoup
 import google.generativeai as genai
 import json
-API_KEY="AQ.Ab8RN6LxqkUQa7K4O2Q4jATa5f_D0S6IOYc5W79GDKPjnnWt6g"
+from dotenv import load_dotenv
+import os
+load_dotenv()
+API_KEY = os.getenv("GEMINI_API_KEY")
 genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel("gemini-2.5-flash")
 
-# def scrape_website(url):
-#     try:
-#         response = requests.get(
-#             url,
-#             timeout=10,
-#             headers={
-#                 "User-Agent": "Mozilla/5.0"
-#             }
-#         )
-
-#         html = response.text
-
-#         soup = BeautifulSoup(html, "html.parser")
-
-#         return soup
-
-#     except Exception as e:
-#         print("Error:", e)
-#         return None
 
     
 def get_title(soup):
@@ -114,10 +98,6 @@ def scrape_website(url):
             "emails": [],
             "phones": []
         }
-
-
-API_KEY = "AQ.Ab8RN6LxqkUQa7K4O2Q4jATa5f_D0S6IOYc5W79GDKPjnnWt6g"
-
 
 def enrich_company(url: str) -> dict:
     """
